@@ -1,0 +1,99 @@
+# Software installed by bootstrap.sh.
+#
+# Each group shows up as one item in the menu.
+#
+#   description: text shown in the menu
+#   packages:    native packages. Write a plain name when it's the same on every distro,
+#                or a mapping when a family names it differently:
+#                  - name: fd          # used for any family not listed below
+#                    fedora: fd-find   # a name, or a list of names
+#                    suse: null        # null = not available here, skip it
+#                Families: fedora (Fedora, and RHEL-likes too unless rhel is given),
+#                rhel (RHEL, Rocky, Alma, CentOS Stream), debian (Debian, Ubuntu, Mint,
+#                Pop!_OS), arch (Arch, EndeavourOS, Manjaro), suse (Tumbleweed, Leap).
+#   flatpaks:    Flathub app IDs (Flatpak and Flathub are set up on first use)
+#   hooks:       scripts in hooks/ for things a package install can't do alone
+#                (adding a vendor repo, enabling a service, config files)
+
+groups:
+  cli:
+    description: CLI essentials
+    packages:
+      - git
+      - curl
+      - wget
+      - neovim
+      - name: vim
+        fedora: vim-enhanced
+      - htop
+      - btop
+      - tmux
+      - ripgrep
+      - name: fd
+        fedora: fd-find
+        debian: fd-find          # the command is `fdfind` on Debian/Ubuntu
+      - fzf
+      - jq
+      - bat                      # the command is `batcat` on Debian/Ubuntu
+      - name: eza
+        rhel: null               # not in EPEL
+      - unzip
+      - zip
+      - tree
+      - rsync
+      - bash-completion
+      - name: build-tools
+        fedora: [gcc, gcc-c++, make, automake, autoconf]
+        debian: build-essential
+        arch: base-devel
+        suse: [gcc, gcc-c++, make, automake, autoconf]
+
+  dev:
+    description: Dev tools (Python, Node, Go, Rust, containers, VS Code)
+    packages:
+      - name: python3
+        arch: python
+      - name: python3-pip
+        arch: python-pip
+      - name: python3-venv       # built into Python everywhere except Debian/Ubuntu
+        fedora: null
+        arch: null
+        suse: null
+      - nodejs
+      - npm
+      - name: go
+        fedora: golang
+        debian: golang
+      - name: rust
+        debian: [rustc, cargo]
+        fedora: [rust, cargo]
+        suse: [rust, cargo]      # Arch's `rust` already includes cargo
+      - cmake
+      - podman
+      - name: shellcheck
+        fedora: ShellCheck
+        suse: ShellCheck
+    hooks: [docker, vscode]
+
+  desktop:
+    description: Desktop apps (VLC, GIMP, Chrome, Spotify, Obsidian)
+    packages:
+      - name: firefox
+        debian: null             # preinstalled (firefox-esr on Debian, a snap on Ubuntu)
+      - vlc
+      - gimp
+    flatpaks:
+      - com.google.Chrome
+      - com.spotify.Client
+      - md.obsidian.Obsidian
+
+  shell:
+    description: Shell setup (zsh, starship prompt, Nerd Font)
+    packages:
+      - zsh
+      - name: zsh-autosuggestions
+        suse: null               # not in openSUSE's main repo; the starship hook clones it instead
+      - name: zsh-syntax-highlighting
+        suse: null
+      - fontconfig
+    hooks: [starship, fonts]
